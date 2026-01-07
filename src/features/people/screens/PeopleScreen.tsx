@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { usePeople } from '../hooks/usePeople';
 import i18n from '../../../core/i18n/i18n';
+import { theme } from '../../../core/theme/colors';
 
 export const PeopleScreen = () => {
     const { people, isLoading, deletePerson } = usePeople();
@@ -24,7 +25,7 @@ export const PeopleScreen = () => {
     if (isLoading) {
         return (
             <View style={styles.container}>
-                <Text>Loading...</Text>
+                <Text style={{ color: theme.colors.text }}>Loading...</Text>
             </View>
         );
     }
@@ -41,6 +42,7 @@ export const PeopleScreen = () => {
         <FlatList
             data={people}
             keyExtractor={(item) => item.id}
+            contentContainerStyle={styles.listContent}
             renderItem={({ item }) => (
                 <View style={styles.item}>
                     <View style={styles.itemContent}>
@@ -64,18 +66,23 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
-        padding: 20,
+        padding: theme.spacing.m,
+        backgroundColor: theme.colors.background,
+    },
+    listContent: {
+        backgroundColor: theme.colors.background,
     },
     emptyText: {
         fontSize: 16,
-        color: '#999',
+        color: theme.colors.textSecondary,
     },
     item: {
         flexDirection: 'row',
-        padding: 16,
+        padding: theme.spacing.m,
         borderBottomWidth: 1,
-        borderBottomColor: '#eee',
+        borderBottomColor: theme.colors.border,
         alignItems: 'center',
+        backgroundColor: theme.colors.background,
     },
     itemContent: {
         flex: 1,
@@ -83,14 +90,15 @@ const styles = StyleSheet.create({
     name: {
         fontSize: 18,
         fontWeight: 'bold',
+        color: theme.colors.text,
     },
     age: {
         fontSize: 14,
-        color: '#666',
+        color: theme.colors.textSecondary,
         marginTop: 4,
     },
     deleteButton: {
-        backgroundColor: '#ff4444',
+        backgroundColor: theme.colors.danger,
         paddingHorizontal: 16,
         paddingVertical: 8,
         borderRadius: 4,

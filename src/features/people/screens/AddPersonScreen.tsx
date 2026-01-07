@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, ActivityIndicator } from 'react-native';
 import { PeopleScreen } from './PeopleScreen';
 import { usePeople } from '../hooks/usePeople';
+import { theme } from '../../../core/theme/colors';
 
 export const AddPersonScreen = () => {
     const { addPerson, isAdding } = usePeople();
@@ -33,6 +34,7 @@ export const AddPersonScreen = () => {
                 <TextInput
                     style={styles.input}
                     placeholder="Name"
+                    placeholderTextColor={theme.colors.textSecondary}
                     value={name}
                     onChangeText={setName}
                 />
@@ -40,15 +42,20 @@ export const AddPersonScreen = () => {
                 <TextInput
                     style={styles.input}
                     placeholder="Age"
+                    placeholderTextColor={theme.colors.textSecondary}
                     value={age}
                     onChangeText={setAge}
                     keyboardType="numeric"
                 />
 
                 {isAdding ? (
-                    <ActivityIndicator size="large" color="#0000ff" />
+                    <ActivityIndicator size="large" color={theme.colors.primary} />
                 ) : (
-                    <Button title="Save to DB" onPress={handleRegister} />
+                    <Button
+                        title="Save to DB"
+                        onPress={handleRegister}
+                        color={theme.colors.primary}
+                    />
                 )}
             </View>
 
@@ -61,8 +68,8 @@ export const AddPersonScreen = () => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        padding: 20,
-        backgroundColor: '#fff',
+        padding: theme.spacing.m,
+        backgroundColor: theme.colors.background,
     },
     form: {
         marginBottom: 20,
@@ -72,20 +79,25 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
         marginBottom: 20,
         textAlign: 'center',
+        color: theme.colors.text,
     },
     subtitle: {
         fontSize: 18,
         fontWeight: '600',
         marginTop: 10,
         borderTopWidth: 1,
-        borderTopColor: '#ccc',
+        borderTopColor: theme.colors.border,
         paddingTop: 10,
+        color: theme.colors.text,
+        marginBottom: 10,
     },
     input: {
         borderWidth: 1,
-        borderColor: '#ccc',
-        padding: 10,
+        borderColor: theme.colors.border,
+        padding: theme.spacing.m,
         marginBottom: 15,
         borderRadius: 5,
+        color: theme.colors.text,
+        backgroundColor: theme.colors.card,
     },
 });

@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, Button } from 'react-native';
 import { useAuthStore } from '../../../store/useAuthStore';
 import i18n from '../../../core/i18n/i18n';
+import { theme } from '../../../core/theme/colors';
 
 export const ProfileScreen = () => {
     const userInfo = useAuthStore(state => state.userInfo);
@@ -27,7 +28,7 @@ export const ProfileScreen = () => {
                 <Button
                     title={i18n.t('common.logout')}
                     onPress={logout}
-                    color="#FF3B30"
+                    color={theme.colors.danger}
                 />
             </View>
         </View>
@@ -37,8 +38,8 @@ export const ProfileScreen = () => {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        padding: 20,
-        backgroundColor: '#fff',
+        padding: theme.spacing.l,
+        backgroundColor: theme.colors.background,
         alignItems: 'center',
     },
     logoutContainer: {
@@ -46,31 +47,32 @@ const styles = StyleSheet.create({
         width: '100%',
     },
     title: {
-        fontSize: 24,
+        fontSize: theme.textVariants.header.fontSize,
         fontWeight: 'bold',
+        color: theme.colors.text,
         marginBottom: 30,
         marginTop: 20,
     },
     infoContainer: {
         width: '100%',
-        backgroundColor: '#f5f5f5',
+        backgroundColor: theme.colors.card,
         borderRadius: 10,
-        padding: 20,
+        padding: theme.spacing.l,
     },
     infoRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         paddingVertical: 15,
         borderBottomWidth: 1,
-        borderBottomColor: '#ddd',
+        borderBottomColor: theme.colors.border,
     },
     label: {
-        fontSize: 16,
+        fontSize: theme.textVariants.body.fontSize,
         fontWeight: '600',
-        color: '#555',
+        color: theme.colors.textSecondary,
     },
     value: {
-        fontSize: 16,
-        color: '#333',
+        fontSize: theme.textVariants.body.fontSize,
+        color: theme.colors.text,
     }
 });

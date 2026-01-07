@@ -4,18 +4,19 @@ import { DrawerContentScrollView, DrawerItem, DrawerContentComponentProps } from
 import { useAuthStore } from '../../store/useAuthStore';
 import i18n from '../../core/i18n/i18n';
 import { Ionicons } from '@expo/vector-icons';
+import { theme } from '../../core/theme/colors';
 
 export const CustomDrawerContent = (props: DrawerContentComponentProps) => {
     const userInfo = useAuthStore(state => state.userInfo);
     const logout = useAuthStore(state => state.logout);
 
     return (
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
             <DrawerContentScrollView {...props} contentContainerStyle={styles.contentContainer}>
                 {/* Header: User Info */}
                 <View style={styles.userInfoSection}>
                     <View style={styles.avatar}>
-                        <Ionicons name="person-circle-outline" size={60} color="#ccc" />
+                        <Ionicons name="person-circle-outline" size={60} color={theme.colors.border} />
                     </View>
                     <Text style={styles.username}>
                         {userInfo?.username || 'Guest'}
@@ -27,8 +28,9 @@ export const CustomDrawerContent = (props: DrawerContentComponentProps) => {
                     <Text style={styles.sectionTitle}>{i18n.t('navigation.peopleManager')}</Text>
                     <DrawerItem
                         label={i18n.t('navigation.people')}
+                        labelStyle={{ color: theme.colors.text }}
                         icon={({ color, size }) => (
-                            <Ionicons name="people-outline" color={color} size={size} />
+                            <Ionicons name="people-outline" color={theme.colors.primary} size={size} />
                         )}
                         onPress={() => props.navigation.navigate('Home', { screen: 'People' })}
                     />
@@ -39,8 +41,9 @@ export const CustomDrawerContent = (props: DrawerContentComponentProps) => {
                     <Text style={styles.sectionTitle}>{i18n.t('navigation.profile')}</Text>
                     <DrawerItem
                         label={i18n.t('navigation.profile')}
+                        labelStyle={{ color: theme.colors.text }}
                         icon={({ color, size }) => (
-                            <Ionicons name="person-outline" color={color} size={size} />
+                            <Ionicons name="person-outline" color={theme.colors.primary} size={size} />
                         )}
                         onPress={() => props.navigation.navigate('Home', { screen: 'Profile' })}
                     />
@@ -51,7 +54,7 @@ export const CustomDrawerContent = (props: DrawerContentComponentProps) => {
             <View style={styles.footer}>
                 <TouchableOpacity onPress={logout} style={styles.logoutButton}>
                     <View style={styles.logoutContent}>
-                        <Ionicons name="log-out-outline" size={24} color="#FF3B30" />
+                        <Ionicons name="log-out-outline" size={24} color={theme.colors.danger} />
                         <Text style={styles.logoutText}>{i18n.t('common.logout')}</Text>
                     </View>
                 </TouchableOpacity>
@@ -65,19 +68,19 @@ const styles = StyleSheet.create({
         flexGrow: 1,
     },
     userInfoSection: {
-        padding: 20,
-        borderBottomColor: '#f4f4f4',
+        padding: theme.spacing.l,
+        borderBottomColor: theme.colors.border,
         borderBottomWidth: 1,
         marginBottom: 10,
-        alignItems: 'center', // Center align as per design intuition usually, or specifically requested? "nombre de usuario en negritas" - doesn't specify align.
+        alignItems: 'center',
     },
     avatar: {
         marginBottom: 10,
     },
     username: {
-        fontSize: 18,
-        fontWeight: 'bold', // Requested: "nombre de usuario en negritas"
-        color: '#333',
+        fontSize: theme.textVariants.header.fontSize,
+        fontWeight: 'bold',
+        color: theme.colors.text,
     },
     sectionContainer: {
         marginTop: 10,
@@ -85,7 +88,7 @@ const styles = StyleSheet.create({
     },
     sectionTitle: {
         fontSize: 12,
-        color: '#888',
+        color: theme.colors.textSecondary,
         marginLeft: 10,
         marginBottom: 5,
         fontWeight: '600',
@@ -93,8 +96,8 @@ const styles = StyleSheet.create({
     },
     footer: {
         borderTopWidth: 1,
-        borderTopColor: '#f4f4f4',
-        padding: 20,
+        borderTopColor: theme.colors.border,
+        padding: theme.spacing.l,
     },
     logoutButton: {
         paddingVertical: 10,
@@ -106,7 +109,7 @@ const styles = StyleSheet.create({
     logoutText: {
         fontSize: 16,
         fontWeight: 'bold',
-        color: '#FF3B30',
+        color: theme.colors.danger,
         marginLeft: 10,
     },
 });

@@ -4,6 +4,7 @@ import { AddPersonScreen } from '../features/people/screens/AddPersonScreen';
 import { ProfileScreen } from '../features/profile/screens/ProfileScreen';
 import i18n from '../core/i18n/i18n';
 import { Ionicons } from '@expo/vector-icons';
+import { theme } from '../core/theme/colors';
 
 const Tab = createBottomTabNavigator();
 
@@ -25,8 +26,12 @@ export const BottomTabNavigator = () => {
 
                     return <Ionicons name={iconName} size={size} color={color} />;
                 },
-                tabBarActiveTintColor: 'tomato',
-                tabBarInactiveTintColor: 'gray',
+                tabBarActiveTintColor: theme.colors.primary,
+                tabBarInactiveTintColor: theme.colors.textSecondary,
+                tabBarStyle: {
+                    backgroundColor: theme.colors.background,
+                    borderTopColor: theme.colors.border,
+                }
             })}
         >
             <Tab.Screen

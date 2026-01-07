@@ -1,8 +1,10 @@
 import axios from 'axios'
 
+import { Config } from './config/config'
+
 // Create axios instance
 const api = axios.create({
-    baseURL: 'https://fake-api.com', // Fake URL
+    baseURL: Config.API_URL,
     timeout: 1000,
 })
 

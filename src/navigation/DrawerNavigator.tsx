@@ -1,5 +1,6 @@
 import React from 'react';
 import { createDrawerNavigator } from '@react-navigation/drawer';
+import { theme } from '../core/theme/colors';
 
 
 const Drawer = createDrawerNavigator();
@@ -16,10 +17,16 @@ export const DrawerNavigator = () => {
             drawerContent={(props) => <CustomDrawerContent {...props} />}
             screenOptions={{
                 headerShown: true,
+                headerStyle: {
+                    backgroundColor: theme.colors.background,
+                },
+                headerTintColor: theme.colors.text,
                 drawerStyle: {
-                    backgroundColor: '#fff',
+                    backgroundColor: theme.colors.background,
                     width: 240,
                 },
+                drawerActiveTintColor: theme.colors.primary,
+                drawerInactiveTintColor: theme.colors.textSecondary,
             }}>
             <Drawer.Screen
                 name="Home"
