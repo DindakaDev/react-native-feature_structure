@@ -32,6 +32,11 @@
       "expo-secure-store",
       "expo-sqlite",
       "expo-localization"
-    ]
+    ],
+    "extra": {
+      "API_URL": "https://api.staging.midominio.com",
+      "ENV_NAME": "staging",
+      "ENABLE_LOGS": "true"
+    }
   }
 }

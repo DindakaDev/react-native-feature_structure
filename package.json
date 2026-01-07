@@ -3,10 +3,15 @@
   "version": "1.0.0",
   "main": "index.ts",
   "scripts": {
-    "start": "expo start",
-    "android": "expo run:android",
-    "ios": "expo run:ios",
-    "web": "expo start --web"
+    "start": "npx expo-env --env=staging && expo start -c",
+    "start:prod": "npx expo-env --env=prod && expo start -c",
+    "android": "npx expo-env --env=staging && expo run:android",
+    "android:prod": "npx expo-env --env=prod && expo run:android",
+    "ios": "npx expo-env --env=staging && expo run:ios",
+    "ios:prod": "npx expo-env --env=prod && expo run:ios",
+    "web": "npx expo-env --env=staging && expo start --web",
+    "prebuild:prod": "npx expo-env --env=prod && npx expo prebuild --clean",
+    "prebuild:staging": "npx expo-env --env=staging && npx expo prebuild --clean"
   },
   "dependencies": {
     "@babel/plugin-proposal-decorators": "^7.28.0",
@@ -19,6 +24,8 @@
     "axios": "^1.13.2",
     "babel-preset-expo": "~54.0.9",
     "expo": "~54.0.31",
+    "expo-constants": "~18.0.13",
+    "expo-env": "^1.1.1",
     "expo-localization": "~17.0.8",
     "expo-secure-store": "~15.0.8",
     "expo-sqlite": "~16.0.10",
@@ -26,6 +33,7 @@
     "i18n-js": "^4.5.1",
     "react": "19.1.0",
     "react-native": "0.81.5",
+    "react-native-config": "^1.6.1",
     "react-native-gesture-handler": "~2.28.0",
     "react-native-reanimated": "~4.1.1",
     "react-native-safe-area-context": "^5.6.2",

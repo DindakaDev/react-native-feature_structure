@@ -1,10 +1,9 @@
 import axios from 'axios'
 
-import { Config } from './config/config'
-
+import { ENV } from '../shared/config'
 // Create axios instance
 const api = axios.create({
-    baseURL: Config.API_URL,
+    baseURL: ENV.apiUrl,
     timeout: 1000,
 })
 

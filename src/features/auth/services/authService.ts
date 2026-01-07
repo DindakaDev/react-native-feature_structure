@@ -1,9 +1,11 @@
 import { LoginPayload, User } from '../types/Auth'
 import { api } from '../../../core/api'
+import { ENV } from '../../../shared/config'
 
 export const authService = {
     login: async (payload: LoginPayload): Promise<User> => {
         // Simulate API delay
+        console.log('sdsd:' + ENV.apiUrl);
         await new Promise(resolve => setTimeout(resolve, 1000))
 
         // Check credentials (mock logic)

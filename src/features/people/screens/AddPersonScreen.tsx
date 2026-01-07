@@ -3,6 +3,7 @@ import { View, Text, TextInput, Button, StyleSheet, ActivityIndicator } from 're
 import { PeopleScreen } from './PeopleScreen';
 import { usePeople } from '../hooks/usePeople';
 import { theme } from '../../../core/theme/colors';
+import { ENV } from '../../../shared/config';
 
 export const AddPersonScreen = () => {
     const { addPerson, isAdding } = usePeople();
@@ -30,6 +31,7 @@ export const AddPersonScreen = () => {
         <View style={styles.container}>
             <View style={styles.form}>
                 <Text style={styles.title}>Register Person (SQLite)</Text>
+                <Text style={styles.title}>Environment: {ENV.apiUrl}</Text>
 
                 <TextInput
                     style={styles.input}
