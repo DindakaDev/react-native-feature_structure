@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, Button, StyleSheet, ActivityIndicator } from 'react-native';
-import { PeopleList } from './PeopleList';
+import { PeopleScreen } from './PeopleScreen';
 import { usePeople } from '../hooks/usePeople';
 
 export const AddPersonScreen = () => {
@@ -53,7 +53,7 @@ export const AddPersonScreen = () => {
             </View>
 
             <Text style={styles.subtitle}>People in DB:</Text>
-            <PeopleList />
+            <PeopleScreen />
         </View>
     );
 };

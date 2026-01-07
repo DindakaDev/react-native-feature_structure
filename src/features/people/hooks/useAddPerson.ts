@@ -19,7 +19,7 @@ export const useAddPerson = () => {
 
         try {
             setIsSubmitting(true)
-            await peopleService.addPerson(name, ageNumber)
+            await peopleService.addPerson({ name, age: ageNumber })
             return true
         } catch (error: any) {
             Alert.alert('Error', 'Failed to add person')

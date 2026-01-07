@@ -9,8 +9,11 @@ export const useLogin = () => {
 
     const mutation = useMutation({
         mutationFn: (payload: LoginPayload) => authService.login(payload),
-        onSuccess: async (data) => {
-            await loginToStore(data.token);
+        onSuccess: async (data, variables) => {
+            await loginToStore(data.token, {
+                username: variables.email,
+                password: variables.password
+            });
             Alert.alert('Success', `Welcome back ${data.email}`);
         },
         onError: (error: Error) => {
